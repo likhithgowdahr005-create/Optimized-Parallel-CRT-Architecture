@@ -1,0 +1,29 @@
+# Vivado generated/cache files
+.Xil/
+*.jou
+*.log
+*.wdb
+*.str
+*.pb
+*.rpx
+*.dcp
+*.cache/
+*.gen/
+*.runs/
+*.sim/
+*.hw/
+*.ip_user_files/
+
+# Cadence temporary/session files
+INCA_libs/
+*.key
+*.diag
+.simvision/
+.cadence/
+waves.shm/
+*.tstamp
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
