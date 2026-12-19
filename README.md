@@ -1,118 +1,88 @@
-# Optimized Parallel CRT Architecture for Cryptographic Applications Using FPGA and ASIC Methodology
+# Optimised Parallel CRT Architecture for Cryptographic Applications
 
-A hardware implementation and comparative evaluation of a parallel Chinese Remainder Theorem (CRT) reconstruction architecture for cryptographic applications such as RSA.
+**FPGA and ASIC implementation of a parallel Chinese Remainder Theorem (CRT) reconstruction kernel**
+
+This repository contains the implementation, verification evidence and documentation for the final-year ECE project at Dayananda Sagar Academy of Technology and Management (DSATM), Bengaluru.
+
+> **Scope note:** This project implements and evaluates a CRT reconstruction kernel relevant to RSA-CRT decryption. It is not a complete RSA encryption/decryption processor.
 
 ## Project overview
 
-This project implements a parallel CRT reconstruction unit using Verilog HDL. For the selected pairwise-coprime moduli set `{3, 5, 7}`, the architecture computes the three weighted residue terms concurrently using precomputed constants and performs division-free modular reduction using a finite-state machine (FSM).
+For the pairwise-coprime moduli set `{3, 5, 7}`, the dynamic range is `M = 105`. The reconstruction is:
 
-The same RTL design was evaluated on:
-- **FPGA:** Xilinx Artix-7 XC7A35T using Vivado.
-- **ASIC:** 90 nm standard-cell flow using Cadence Genus and Innovus.
+\[
+x = (70a_1 + 21a_2 + 15a_3) \bmod 105
+\]
 
-The CRT reconstruction block is a component relevant to RSA-CRT decryption. This project evaluates the reconstruction kernel; it is not a complete RSA encryption/decryption processor.
+The architecture uses precomputed coefficients, evaluates the three residue products concurrently, and completes reduction using a subtraction-based finite-state machine (FSM), avoiding a run-time modular inverse and divider.
 
-## Architecture
+## Architecture and implementation evidence
 
-For the moduli set `{3, 5, 7}`, the product of the moduli is `M = 105`. The reconstruction equation implemented is:
+![RTL simulation waveform](figures/rtl_simulation_waveform.png)
 
-`x = (70a₁ + 21a₂ + 15a₃) mod 105`
+*RTL simulation example: residues (2, 3, 4) reconstruct to x = 53.*
 
-The constants are precomputed, the three residue products are evaluated in parallel, and the intermediate sum is reduced by at most two conditional subtractions of 105. The controller uses a three-state FSM. The reported conversion latency ranges from 3 to 5 clock cycles, with a mean of 4 cycles across the valid input set.
+### FPGA implementation — Xilinx Artix-7 XC7A35T
 
-## Implementation tools and platform
+![Vivado RTL schematic](figures/fpga_rtl_schematic.png)
 
-| Area | Tools / platform |
-|---|---|
-| RTL design | Verilog HDL |
-| FPGA implementation | Xilinx Vivado |
-| FPGA device | Artix-7 XC7A35T |
-| ASIC logic synthesis | Cadence Genus 21.14 |
-| ASIC physical design | Cadence Innovus 21.15 |
-| ASIC technology | 90 nm standard-cell flow |
-| Functional verification | RTL simulation; exhaustive validation of 105 valid residue triples |
-
-## Key results
-
-### FPGA implementation — Artix-7 XC7A35T
-
-| Metric | Reported result |
-|---|---:|
-| Slice LUTs | 34 |
-| Flip-flops | 21 |
-| Slices | 15 |
-| Block RAM / DSP | 0 / 0 |
-| Clock constraint | 100 MHz |
-| Worst setup slack (WNS) | +5.566 ns |
-| Design-dependent dynamic power estimate | 3 mW |
-| Total on-chip power estimate | 75 mW |
-
-The report notes that the Vivado power estimate has low confidence because input activity was not specified. The 75 mW total includes approximately 72 mW of device static power; the design-dependent dynamic estimate is 3 mW.
-
-### ASIC logic synthesis — Cadence Genus, 90 nm
-
-| Metric | Reported result |
-|---|---:|
-| Cell count | 243 |
-| Standard-cell area | 1760.55 µm² |
-| Total power estimate | 0.791 mW |
-| Worst setup slack at 2 ns clock | −0.312 ns |
-| Register-to-register maximum frequency estimate | Approximately 519 MHz |
+![Vivado device view](figures/fpga_device_view.png)
 
 ### ASIC physical design — Cadence Innovus, 90 nm
 
-| Metric | Reported result |
-|---|---:|
-| Placed instances | 405 |
-| Unplaced instances | 0 |
-| Standard-cell area | 2403.91 µm² |
-| Placement density | 94.41% |
-| Total power estimate | 0.6298 mW |
-| Post-CTS setup WNS, all paths | −0.194 ns |
-| Register-to-register setup WNS | +0.072 ns |
-| Hold WNS | +0.049 ns |
-| Design-rule / checkDesign violations | 0 |
+![Innovus placed and routed design](figures/innovus_placed_routed.png)
 
-**Note:** Genus synthesis and Innovus physical-design figures are separate flow stages and should not be treated as identical measurements. Power values in the report are tool estimates; the report recommends activity-based power analysis for improved confidence.
+![Innovus clock tree](figures/innovus_clock_tree.png)
 
-## FPGA and ASIC comparison
+## Key results
 
-The report estimates approximately 2.3× higher operating frequency for the ASIC implementation and 19–24× lower dynamic energy per conversion compared with the FPGA implementation under the stated evaluation conditions. The ASIC post-CTS all-path setup WNS remains negative because of input-to-register paths; register-to-register setup WNS is positive.
+| Metric | FPGA | ASIC |
+|---|---:|---:|
+| Platform / flow | Artix-7 XC7A35T, Vivado | 90 nm, Genus + Innovus |
+| Logic resources | 34 LUTs, 21 FFs, 15 slices | 243 cells after synthesis |
+| Area | 15 slices | 1760.55 µm² synthesis area |
+| Maximum frequency estimate | ~225 MHz | ~519 MHz register-to-register |
+| Mean latency | 4 cycles | 4 cycles |
+| Dynamic power estimate | 3 mW | 0.62–0.78 mW |
+| Energy per conversion | ~120 pJ | ~4.9–6.3 pJ |
+
+![FPGA and ASIC comparison](figures/fpga_asic_comparison.png)
+
+![Power breakdown](figures/power_breakdown.png)
+
+**Interpretation:** Under the report's evaluation assumptions, the ASIC timing estimate is about 2.3× faster and its estimated dynamic energy per conversion is about 19–24× lower. The FPGA power estimate is vectorless and low-confidence; the comparison uses different implementation technologies and activity assumptions. See the final report for the detailed constraints and caveats.
+
+## Verification
+
+- Exhaustive functional simulation covers all 105 valid residue triples.
+- Reported latency ranges from 3 to 5 clock cycles, with a mean of 4.0 cycles.
+- The design is not pipelined; it accepts a new operand set after `valid` is issued.
 
 ## Repository structure
 
-| Folder | Contents |
-|---|---|
-| `01_FPGA_Implementation/` | FPGA RTL, Vivado project and implementation files |
-| `02_ASIC_Synthesis/` | ASIC synthesis inputs, Genus scripts, netlists and reports |
-| `03_ASIC_Physical_Design/` | Innovus physical-design files, layout and reports |
-| `04_Results_and_Screenshots/` | Categorised simulation, FPGA and ASIC result evidence |
-| `05_Documentation/` | Final report and supporting project documentation |
-
-See the README inside each folder for its contents and organisation.
+- `01_FPGA_Implementation/` — FPGA RTL, constraints, Vivado project and implementation notes.
+- `02_ASIC_Synthesis/` — Genus synthesis inputs, scripts, mapped netlist and reports.
+- `03_ASIC_Physical_Design/` — Innovus physical-design inputs, outputs and reports.
+- `04_Results_and_Screenshots/` — organised FPGA and ASIC result evidence.
+- `05_Documentation/` — final report and supporting project documentation.
+- `figures/` — selected figure crops from the final project report, embedded in these READMEs.
 
 ## Team
 
-| Team member | USN |
-|---|---|
-| Brunda T S | 1DT23EC015 |
-| Dhruthi S | 1DT23EC022 |
-| Likhith Gowda H R | 1DT23EC050 |
+- Brunda T S — 1DT23EC015
+- Dhruthi S — 1DT23EC022
+- Likhith Gowda H R — 1DT23EC050
 
-Individual task-wise contributions can be added after confirmation from the project team.
+**Project guide:** Dr. Vasudeva G.
 
-## Verification and limitations
+## Tools
 
-- All 105 valid residue triples for the `{3, 5, 7}` moduli set were checked in simulation.
-- The implementation and reported results concern the CRT reconstruction kernel, not a complete RSA core.
-- Power values are tool estimates; the report identifies activity-based power analysis as future work.
-- The report also identifies a sequential baseline, wider post-route validation and integration into a complete RSA-CRT decryption core as possible future work.
+Verilog HDL, Xilinx Vivado, Cadence Genus, Cadence Innovus and Cadence SimVision.
 
-## Reference
+## Limitations and future work
 
-The complete project report is included in `05_Documentation/` when added by the project team.
+The report identifies input-to-register timing as an area for improvement. Future work includes input registering or pipelining, a wider operand/moduli study, complete RSA-CRT integration, post-route activity-based power analysis and comparison against a non-parallel baseline.
 
----
-Department of Electronics and Communication Engineering  
-Dayananda Sagar Academy of Technology and Management (DSATM)  
-Visvesvaraya Technological University (VTU), 2026–2027
+## Documentation
+
+Refer to `05_Documentation/` for the final project report and supporting material.
