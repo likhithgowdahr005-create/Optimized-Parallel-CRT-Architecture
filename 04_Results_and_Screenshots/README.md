@@ -1,51 +1,23 @@
-# Results image index
+# Results and Screenshots
 
-All 33 original result images from the supplied `results images.zip` are retained below. Original filenames are preserved.
+Store original result images and reports in the correct platform and implementation-stage folders. Do not mix FPGA evidence with ASIC evidence.
 
-## 01 ASIC Layout and Physical Design
+Suggested structure:
 
-- `Screenshot from 2026-08-03 15-56-39.png`
-- `Screenshot from 2026-08-12 10-27-52.png`
-- `Screenshot from 2026-08-12 10-28-43.png`
-- `Screenshot from 2026-08-12 10-30-06.png`
-- `Screenshot from 2026-08-12 10-30-50.png`
-- `Screenshot from 2026-08-12 10-31-20.png`
-- `Screenshot from 2026-08-12 10-31-45.png`
-- `Screenshot from 2026-08-12 10-32-10.png`
-- `Screenshot from 2026-08-20 11-58-32.png`
-- `WhatsApp Image 2026-09-26 at 3.46.49 PM (8).jpeg`
+```text
+04_Results_and_Screenshots/
+├── 01_FPGA/
+│   ├── 01_Simulation/
+│   ├── 02_Synthesis/
+│   ├── 03_Implementation/
+│   └── 04_Hardware_Validation/
+└── 02_ASIC/
+    ├── 01_Simulation/
+    ├── 02_Synthesis/
+    └── 03_Physical_Design/
+        ├── Floorplan_and_Layout/
+        ├── Clock_Tree_and_Routing/
+        └── Timing_Power_and_Verification/
+```
 
-## 02 Synthesis and Timing Reports
-
-- `Screenshot from 2026-08-03 15-56-59.png`
-- `Screenshot from 2026-08-20 11-54-40.png`
-- `Screenshot from 2026-08-20 11-55-12.png`
-- `Screenshot from 2026-08-20 11-55-17.png`
-- `Screenshot from 2026-08-20 11-55-25.png`
-- `Screenshot from 2026-08-20 12-12-11.png`
-- `Screenshot from 2026-08-20 12-12-15.png`
-- `Screenshot from 2026-08-20 12-14-16.png`
-- `Screenshot from 2026-08-20 12-14-25.png`
-- `Screenshot from 2026-08-20 12-14-47.png`
-- `Screenshot from 2026-08-20 12-14-52.png`
-- `Screenshot from 2026-08-20 12-14-57.png`
-- `Screenshot from 2026-08-20 12-41-28.png`
-- `WhatsApp Image 2026-09-26 at 3.46.49 PM (2).jpeg`
-- `WhatsApp Image 2026-09-26 at 3.46.49 PM (3).jpeg`
-- `WhatsApp Image 2026-09-26 at 3.46.49 PM (4).jpeg`
-- `WhatsApp Image 2026-09-26 at 3.46.49 PM (5).jpeg`
-- `WhatsApp Image 2026-09-26 at 3.46.49 PM (6).jpeg`
-
-## 03 FPGA and Hardware
-
-- `WhatsApp Image 2026-08-20 at 1.46.47 PM.jpeg`
-
-## 04 RTL and Architecture
-
-- `WhatsApp Image 2026-09-26 at 3.46.49 PM (1).jpeg`
-- `WhatsApp Image 2026-09-26 at 3.46.49 PM.jpeg`
-
-## 05 Other Implementation Evidence
-
-- `WhatsApp Image 2026-09-26 at 3.46.49 PM (7).jpeg`
-- `WhatsApp Image 2026-09-26 at 3.46.49 PM (9).jpeg`
+Classify each image by what the screenshot actually shows. Preserve the original image quality and filenames. If an image cannot be confidently classified, place it temporarily in `To_Be_Classified/` rather than guessing.
