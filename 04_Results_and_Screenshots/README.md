@@ -24,8 +24,3 @@ Place ASIC-only evidence under `02_ASIC/`, grouped by stage:
 
 ![Power breakdown](../figures/power_analysis.png)
 
-## Evidence handling
-
-Retain original screenshot filenames and image quality. Do not relabel a screenshot based only on appearance; classify it from the visible tool, report heading or workflow context. If classification is uncertain, place it in a clearly named `To_Be_Classified/` folder until verified.
-
-The images in the root `figures/` folder are selected figure crops exported from the final project report for README display. They are not a replacement for the original result screenshots.
