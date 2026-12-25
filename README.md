@@ -159,7 +159,9 @@ Optimized-Parallel-CRT-Architecture/
 
 ## Project Documentation
 
-The `05_Documentation` folder contains the final project report and supporting academic documentation.
+The final-year project report provides detailed information about the mathematical formulation, proposed architecture, RTL design, functional verification, FPGA implementation, ASIC synthesis, physical design and performance analysis.
+
+📄 **[View Final Year Project Report](05_Documentation/your_report_filename  .pdf)**
 
 The report covers:
 
