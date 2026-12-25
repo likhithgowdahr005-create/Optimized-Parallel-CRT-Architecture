@@ -161,7 +161,7 @@ Optimized-Parallel-CRT-Architecture/
 
 The final-year project report provides detailed information about the mathematical formulation, proposed architecture, RTL design, functional verification, FPGA implementation, ASIC synthesis, physical design and performance analysis.
 
-📄 **[View Final Year Project Report](05_Documentation/your_report_filename  .pdf)**
+📄 **[View Final Year Project Report](05_Documentation/Optimized Parallel CRT Architecture for Cryptographic Applications Using FPGA and ASIC Methodology.pdf)**
 
 The report covers:
 
