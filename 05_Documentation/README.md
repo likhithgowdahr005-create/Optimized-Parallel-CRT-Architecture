@@ -1,14 +1,15 @@
 # Project Documentation
 
-This folder contains the final report and supporting documentation for the project.
+This section contains the final project report documenting the design, implementation and evaluation of the Optimised Parallel CRT Architecture for Cryptographic Applications.
 
-## Final report
+## Final Project Report
 
-Add the approved final PDF report here, for example:
-`CRT_Project_Final_Report.pdf`
+The report covers:
 
-The report documents the CRT mathematics, architecture, Verilog RTL, exhaustive simulation, FPGA implementation, ASIC synthesis, ASIC physical design, results, limitations and future scope.
-
-## Supporting documents
-
-Add presentation slides, acceptance/publication documentation and other approved project records where appropriate. Do not upload private credentials, licensed technology libraries or machine-specific key files.
+- CRT mathematical formulation and architecture
+- Verilog RTL design and simulation
+- FPGA implementation and results
+- ASIC synthesis and physical design
+- Area, timing and power analysis
+- FPGA and ASIC performance comparison
+- Conclusions and future scope
