@@ -1,3 +1,5 @@
 # FPGA RTL Architecture
 
-Vivado schematic/RTL architecture evidence.
+This section presents the RTL architecture of the CRT design and its schematic representation in Vivado.
+
+Tool: Xilinx Vivado
