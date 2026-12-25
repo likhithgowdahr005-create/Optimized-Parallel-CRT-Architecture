@@ -1,3 +1,7 @@
 # ASIC Synthesis Results
 
-Cadence Genus synthesis GUI evidence. The associated RTL, constraints, scripts and reports are retained under `02_ASIC_Synthesis/`.
+This section presents the synthesis of the CRT architecture using Cadence Genus.
+
+The synthesis process converts the RTL design into a gate-level netlist and provides area, timing and power analysis.
+
+Tool: Cadence Genus
