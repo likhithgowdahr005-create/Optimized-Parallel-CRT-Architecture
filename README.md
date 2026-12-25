@@ -1,26 +1,24 @@
 # Optimized Parallel CRT Architecture for Cryptographic Applications
 
-**FPGA Implementation | ASIC Synthesis | Physical Design |**
+<p align="center"><b>FPGA Implementation | ASIC Synthesis | Physical Design</b></p>
 
-An optimized parallel implementation of the Chinese Remainder Theorem (CRT) for cryptographic applications, focusing on RSA modular exponentiation through FPGA and ASIC design methodologies.
+An optimized parallel implementation of the Chinese Remainder Theorem (CRT) for cryptographic applications, with relevance to RSA-CRT computation, evaluated through FPGA and ASIC design methodologies.
 
 ---
 
 ## Project Overview
 
-This project presents the design and implementation of an optimized parallel Chinese Remainder Theorem (CRT) architecture for accelerating cryptographic computations.
+This project presents the design and implementation of a parallel CRT reconstruction architecture for cryptographic applications.
 
-The proposed architecture applies CRT-based computation to RSA cryptographic operations, with the objective of improving computational efficiency through parallel processing.
+The design uses Verilog HDL and is evaluated through RTL simulation, FPGA implementation and an ASIC design flow. The work focuses on the architecture, functional verification, hardware implementation, and analysis of timing, power and area characteristics.
 
-The design is developed using Verilog HDL and evaluated through FPGA implementation and an ASIC design flow.
-
-The project covers RTL development, functional verification, FPGA implementation, ASIC synthesis and physical design analysis.
+The implemented design provides a CRT reconstruction kernel relevant to RSA-CRT operations. It is not a complete RSA encryption or decryption processor.
 
 ## Objectives
 
-- Study the mathematical principles of the Chinese Remainder Theorem and its application in RSA cryptography.
-- Develop an optimized parallel CRT architecture using Verilog HDL.
-- Verify the functionality of the RTL design through simulation.
+- Study the mathematical principles of the Chinese Remainder Theorem and its application in RSA-CRT.
+- Develop an optimized CRT architecture using Verilog HDL.
+- Verify the RTL functionality through simulation.
 - Implement the architecture on an FPGA platform.
 - Perform ASIC synthesis and physical design.
 - Analyse timing, power and area characteristics.
@@ -28,20 +26,21 @@ The project covers RTL development, functional verification, FPGA implementation
 
 ## System Architecture
 
-The project follows a parallel CRT-based computational approach for RSA-related operations.
+### Optimized Parallel CRT Architecture
 
-### Optimised Parallel CRT Architecture
+![Optimized Parallel CRT Architecture](figures/optimized_parallel_crt_architecture.png)
 
-![Optimised Parallel CRT Architecture](figures/optimized_parallel_crt_architecture.png)
+The implemented CRT reconstruction uses the moduli 3, 5 and 7, with a combined modulus of 105.
 
-The implementation includes:
+The reconstruction is expressed as:
 
-1. **Input Processing:** Accepts the required operands and parameters for CRT-based computation.
-2. **Parallel Computation:** Performs the required modular operations through parallel processing paths.
-3. **CRT Reconstruction:** Combines the intermediate results using the CRT reconstruction process.
-4. **Output Generation:** Produces the final computational result.
+\[
+x=(70a_1+21a_2+15a_3)\bmod 105
+\]
 
-The architecture is evaluated through RTL simulation, FPGA implementation and ASIC implementation workflows.
+The RTL datapath forms the three weighted terms and calculates their sum. A finite-state machine then performs modulo reduction through repeated subtraction of 105 until the result is within the required range.
+
+The controller uses three states: IDLE, MULT and MOD. The final reconstructed value is provided through the output along with a valid signal.
 
 ## Design and Implementation Flow
 
@@ -50,7 +49,7 @@ The architecture is evaluated through RTL simulation, FPGA implementation and AS
 The FPGA workflow includes:
 
 - Verilog RTL development.
-- RTL architecture and design verification.
+- RTL architecture development.
 - Functional simulation.
 - RTL synthesis.
 - FPGA implementation.
@@ -85,12 +84,12 @@ The ASIC workflow includes:
 | RTL Simulation | Cadence SimVision |
 | ASIC Synthesis | Cadence Genus |
 | Physical Design | Cadence Innovus |
-| Application | RSA Cryptography |
+| Cryptographic Application | RSA-CRT |
 | Mathematical Technique | Chinese Remainder Theorem |
 
 ## Results and Performance Analysis
 
-The project evaluates FPGA and ASIC implementations using the following parameters:
+The FPGA and ASIC implementations are evaluated using the following parameters:
 
 - Functional correctness.
 - Hardware resource utilization.
@@ -99,7 +98,7 @@ The project evaluates FPGA and ASIC implementations using the following paramete
 - Area utilization.
 - Physical design verification.
 
-The FPGA and ASIC results are documented separately to provide a clear comparison of their implementation characteristics.
+The implementation results and supporting reports are organised separately for FPGA and ASIC workflows.
 
 ### FPGA and ASIC Performance Comparison
 
@@ -117,11 +116,11 @@ The FPGA and ASIC results are documented separately to provide a clear compariso
 
 ![ASIC Placed and Routed Design](figures/asic_placed_routed.png)
 
-### ASIC Clock Tree Evidence
+### ASIC Clock Tree
 
 ![ASIC Clock Tree](figures/asic_clock_tree.png)
 
-*Note: Refer to the detailed result screenshots and final project report for the underlying measurements and implementation evidence.*
+*Note: Refer to the detailed implementation reports and project documentation for the underlying measurements and analysis.*
 
 ## Repository Structure
 
@@ -136,11 +135,10 @@ Optimized-Parallel-CRT-Architecture/
 │
 ├── 04_Results_and_Screenshots/
 │   ├── 01_FPGA/
-│   │   ├── 01_Simulation/
-│   │   ├── 02_Synthesis/
-│   │   ├── 03_Implementation/
-│   │   ├── 04_Hardware_Validation/
-│   │   └── 05_RTL_Architecture/
+│   │   ├── 01_Synthesis/
+│   │   ├── 02_Implementation/
+│   │   ├── 03_Hardware_Validation/
+│   │   └── 04_RTL_Architecture/
 │   │
 │   └── 02_ASIC/
 │       ├── 01_Simulation/
@@ -154,7 +152,6 @@ Optimized-Parallel-CRT-Architecture/
 │   └── README.md
 │
 ├── figures/
-│   └── Selected Project Figures
 │
 ├── .gitignore
 └── README.md
@@ -167,7 +164,7 @@ The `05_Documentation` folder contains the final project report and supporting a
 The report covers:
 
 - CRT mathematical formulation.
-- Proposed parallel architecture.
+- Proposed architecture.
 - Verilog RTL design.
 - Functional verification.
 - FPGA implementation.
@@ -177,10 +174,10 @@ The report covers:
 
 ## Future Scope
 
-- Further optimization of parallel CRT computation.
+- Further optimization of CRT computation.
 - Exploration of improved area, power and timing trade-offs.
 - Evaluation using additional FPGA and ASIC technologies.
-- Further optimization of RSA cryptographic processing.
+- Integration of the CRT reconstruction architecture into a more complete RSA-CRT processing system.
 
 ## Project Team
 
@@ -201,5 +198,3 @@ The report covers:
 ## Acknowledgements
 
 We express our sincere gratitude to our project guide, Dr. Vasudeva G., for his valuable guidance, encouragement and support throughout this project.
-
----
