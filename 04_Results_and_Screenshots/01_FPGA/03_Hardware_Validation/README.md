@@ -1,3 +1,5 @@
 # FPGA Hardware Validation
 
-Photograph of the FPGA board during hardware validation.
+This section presents the hardware validation of the CRT architecture using the Artix-7 FPGA development board.
+
+Tool: Xilinx Artix-7
