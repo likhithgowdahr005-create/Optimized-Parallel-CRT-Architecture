@@ -5,11 +5,11 @@
 
 ## Physical-design evidence
 
-![Innovus placed and routed design](../figures/innovus_placed_routed.png)
+![Innovus placed and routed design](../figures/asic_placed_routed.png)
 
 *Innovus screenshot of the placed and routed design with the power network.*
 
-![Innovus clock tree](../figures/innovus_clock_tree.png)
+![Innovus clock tree](../figures/asic_clock_tree.png)
 
 *Clock tree with one clock root driving the 20 register sinks.*
 
