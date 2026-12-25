@@ -110,11 +110,17 @@ The implementation results and supporting reports are organised separately for F
 
 ### Power Analysis
 
-<p align="center">   <img src="figures/fpga_asic_performance.png" alt="FPGA and ASIC Performance Comparison"> </p>
+<p align="center">
+  <img src="figures/asic_clock_tree.png" alt="ASIC Clock Tree">
+</p>
+
+Note: 
 
 ### FPGA RTL Architecture
 
-<p align="center">   <img src="figures/fpga_asic_performance.png" alt="FPGA and ASIC Performance Comparison"> </p>
+<p align="center">
+  <img src="figures/fpga_rtl_schematic.png" alt="FPGA RTL Schematic">
+</p>
 
 ### ASIC Physical Design
 
