@@ -101,10 +101,6 @@ The FPGA and ASIC results are documented separately to provide a clear compariso
 
 ![FPGA and ASIC Performance Comparison](figures/fpga_asic_performance.png)
 
-### FPGA and ASIC Implementation Comparison
-
-![FPGA and ASIC Comparison](figures/fpga_asic_comparison.png)
-
 ### Power Analysis
 
 ![Power Analysis](figures/power_analysis.png)
