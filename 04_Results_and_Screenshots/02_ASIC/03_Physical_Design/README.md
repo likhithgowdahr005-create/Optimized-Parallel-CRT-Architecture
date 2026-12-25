@@ -1,3 +1,7 @@
 # ASIC Physical Design Results
 
-Innovus floorplan/layout, clock-tree, timing, power and physical-verification evidence.
+This section presents the physical implementation of the CRT architecture using Cadence Innovus.
+
+The physical design process includes floorplanning, placement, clock-tree synthesis, routing, timing analysis, power analysis and design verification.
+
+Tool: Cadence Innovus
