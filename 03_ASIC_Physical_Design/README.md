@@ -3,6 +3,16 @@
 **Physical-design tool:** Cadence Innovus 21.15  
 **Technology:** 90 nm
 
+## Physical-design flow
+
+The ASIC physical-design process includes:
+
+1. Floorplanning and power planning.
+2. Standard-cell placement.
+3. Clock Tree Synthesis (CTS).
+4. Routing.
+5. Timing analysis and physical verification.
+
 ## Physical-design evidence
 
 ![Innovus placed and routed design](../figures/asic_placed_routed.png)
@@ -25,6 +35,8 @@
 | Register-to-register WNS | +0.072 ns |
 | Hold WNS | +0.049 ns |
 | Design-rule violations | 0 |
+
+**Note:** The physical-design standard-cell area (2403.91 µm²) differs from the synthesis cell area (1760.55 µm²) due to changes during physical implementation.
 
 The report notes six setup-violating input paths and no hold violations. The reported design checks show zero DRVs and zero checkDesign violations.
 
