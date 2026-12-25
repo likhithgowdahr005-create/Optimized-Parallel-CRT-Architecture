@@ -34,9 +34,9 @@ The implemented CRT reconstruction uses the moduli 3, 5 and 7, with a combined m
 
 The reconstruction is expressed as:
 
-\[
-x=(70a_1+21a_2+15a_3)\bmod 105
-\]
+$$
+x = (70a_1 + 21a_2 + 15a_3) \bmod 105
+$$
 
 The RTL datapath forms the three weighted terms and calculates their sum. A finite-state machine then performs modulo reduction through repeated subtraction of 105 until the result is within the required range.
 
