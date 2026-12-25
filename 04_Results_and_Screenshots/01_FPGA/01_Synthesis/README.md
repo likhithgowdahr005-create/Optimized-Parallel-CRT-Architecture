@@ -1,9 +1,9 @@
-# FPGA Synthesis Results
+# FPGA Synthesis
 
-This folder contains Vivado RTL synthesis evidence for the CRT design.
+This section presents the synthesis of the CRT architecture using Xilinx Vivado.
 
-The screenshots document the synthesis cell utilisation and RTL component statistics.
+The synthesis process evaluates RTL logic and generates FPGA resource utilisation statistics.
 
-**Tool:** Xilinx Vivado
+Tool: Xilinx Vivado
 
-**Target FPGA:** Artix-7 XC7A35T (XC7A35T)
+Target FPGA: Artix-7 XC7A35T
