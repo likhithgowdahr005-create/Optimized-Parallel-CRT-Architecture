@@ -115,7 +115,7 @@ The FPGA and ASIC results are documented separately to provide a clear compariso
 
 ### ASIC Clock Tree Evidence
 
-![ASIC Clock Tree](figures/innovus_dock_tree.png)
+![ASIC Clock Tree](figures/asic_clock_tree.png)
 
 *Note: Refer to the detailed result screenshots and final project report for the underlying measurements and implementation evidence.*
 
