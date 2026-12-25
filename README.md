@@ -112,7 +112,6 @@ The implementation results and supporting reports are organised separately for F
 
 <p align="center">   <img src="figures/power_analysis.png" alt="Power Analysis"> </p>
 
-Note: 
 
 ### FPGA RTL Architecture
 
