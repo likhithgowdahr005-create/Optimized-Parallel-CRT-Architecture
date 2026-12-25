@@ -1,29 +1,59 @@
-# Vivado generated/cache files
-.Xil/
-*.jou
-*.log
-*.wdb
-*.str
-*.pb
-*.rpx
-*.dcp
-*.cache/
-*.gen/
-*.runs/
-*.sim/
-*.hw/
-*.ip_user_files/
-
-# Cadence temporary/session files
-INCA_libs/
-*.key
-*.diag
-.simvision/
-.cadence/
-waves.shm/
-*.tstamp
-
-# OS/editor files
+# Operating System Files
 .DS_Store
 Thumbs.db
+Desktop.ini
+
+# Editors
 .vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Vivado Generated Files
+.Xil/
+.cache/
+.gen/
+.hw/
+.ip_user_files/
+.sim/
+runs/
+*.jou
+*.str
+*.wdb
+*.wcfg
+xsim.dir/
+webtalk*.jou
+webtalk*.log
+
+# FPGA Build Outputs
+*.bit
+*.bin
+*.ltx
+*.dcp
+
+# ASIC / Cadence Temporary Files
+INCA_libs/
+xcelium.d/
+simvision.d/
+*.history
+*.cdslck
+*.tmp
+
+# Generated Simulation Files
+*.vcd
+*.fsdb
+*.vpd
+
+# Temporary Logs
+*.log
+*.bak
+*.orig
+
+# Python Cache
+__pycache__/
+*.py[cod]
+
+# Temporary Build Directories
+build/
+dist/
