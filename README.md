@@ -110,9 +110,7 @@ The implementation results and supporting reports are organised separately for F
 
 ### Power Analysis
 
-<p align="center">
-  <img src="figures/asic_clock_tree.png" alt="ASIC Clock Tree">
-</p>
+<p align="center">   <img src="figures/power_analysis.png" alt="Power Analysis"> </p>
 
 Note: 
 
