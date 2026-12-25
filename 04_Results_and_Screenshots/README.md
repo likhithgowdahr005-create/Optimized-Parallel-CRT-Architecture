@@ -1,26 +1,17 @@
 # Results and Screenshots
 
-This folder should preserve the original result screenshots and organise them by platform and workflow stage.
+This section presents the FPGA and ASIC implementation results of the Optimised Parallel CRT Architecture.
 
-## FPGA evidence
+## FPGA Results
 
-Place FPGA-only evidence under `01_FPGA/`, grouped by stage where useful:
-- RTL / simulation
-- Vivado synthesis
-- implementation and timing
-- device view / board validation
+The FPGA results cover RTL architecture, synthesis, implementation, timing analysis and hardware validation.
 
-## ASIC evidence
+## ASIC Results
 
-Place ASIC-only evidence under `02_ASIC/`, grouped by stage:
-- RTL simulation (SimVision)
-- Genus synthesis
-- Innovus floorplan and power planning
-- placement, clock-tree synthesis and physical-design checks
+The ASIC results cover RTL simulation, synthesis, physical design, timing analysis and power analysis.
 
-## Selected comparison figures
+## FPGA and ASIC Comparison
 
-![FPGA and ASIC comparison](../figures/fpga_asic_performance.png)
+![FPGA and ASIC Performance](../figures/fpga_asic_performance.png)
 
-![Power breakdown](../figures/power_analysis.png)
-
+![Power Analysis](../figures/power_analysis.png)
