@@ -30,6 +30,10 @@ The project covers RTL development, functional verification, FPGA implementation
 
 The project follows a parallel CRT-based computational approach for RSA-related operations.
 
+### Optimised Parallel CRT Architecture
+
+![Optimised Parallel CRT Architecture](figures/optimized_parallel_crt_architecture.png)
+
 The implementation includes:
 
 1. **Input Processing:** Accepts the required operands and parameters for CRT-based computation.
@@ -184,9 +188,11 @@ The report covers:
 
 ### Team Members
 
-1. Brunda T S
-2. Dhruthi S
-3. Likhith Gowda H R
+| Name | USN |
+|---|---|
+| Brunda T S | 1DT23EC015 |
+| Dhruthi S | 1DT23EC022 |
+| Likhith Gowda H R | 1DT23EC050 |
 
 ### Project Guide
 
