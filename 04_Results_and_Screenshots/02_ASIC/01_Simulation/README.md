@@ -6,4 +6,3 @@ The waveform provides simulation evidence for the CRT design and its signal beha
 
 **Tool:** Cadence SimVision
 
-**Evidence:** RTL simulation waveform screenshot.
