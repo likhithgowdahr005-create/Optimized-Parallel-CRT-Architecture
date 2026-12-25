@@ -1,6 +1,6 @@
 # Optimized Parallel CRT Architecture for Cryptographic Applications
 
-** FPGA Implementation | ASIC Synthesis | Physical Design | **
+**FPGA Implementation | ASIC Synthesis | Physical Design |**
 
 An optimized parallel implementation of the Chinese Remainder Theorem (CRT) for cryptographic applications, focusing on RSA modular exponentiation through FPGA and ASIC design methodologies.
 
