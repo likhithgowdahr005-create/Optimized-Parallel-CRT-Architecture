@@ -152,11 +152,11 @@ The RTL design was taken through the ASIC design flow, including synthesis and p
 | Estimated dynamic power | ~3 mW | ~0.62–0.78 mW |
 | Estimated energy/conversion | ~120 pJ | ~4.9–6.3 pJ |
 
-![FPGA and ASIC Comparison](figures/fpga_asic_comparison.png)
+![FPGA and ASIC Comparison](figures/fpga_asic_performance.png)
 
 *Performance comparison between FPGA and ASIC implementations.*
 
-![Power Breakdown](figures/power_breakdown.png)
+![Power Breakdown](figures/power_analysis.png)
 
 *ASIC power distribution.*
 
