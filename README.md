@@ -1,189 +1,129 @@
+# Optimized Parallel CRT Architecture for Cryptographic Applications
 
-# Optimised Parallel CRT Architecture for Cryptographic Applications
+**FPGA Implementation | ASIC Synthesis | Physical Design | RSA Cryptography**
 
-**FPGA and ASIC Implementation of a Parallel Chinese Remainder Theorem (CRT) Reconstruction Kernel**
-
-<p align="center">
-  <strong>Final Year Project | Electronics and Communication Engineering</strong><br>
-  Dayananda Sagar Academy of Technology and Management (DSATM), Bengaluru
-</p>
+An optimized parallel implementation of the Chinese Remainder Theorem (CRT) for cryptographic applications, focusing on RSA modular exponentiation through FPGA and ASIC design methodologies.
 
 ---
 
-## 1. Project Overview
+## Project Overview
 
-This project presents the design, verification and implementation of an optimised parallel Chinese Remainder Theorem (CRT) reconstruction architecture for cryptographic applications, particularly RSA-CRT.
+This project presents the design and implementation of an optimized parallel Chinese Remainder Theorem (CRT) architecture for accelerating cryptographic computations.
 
-The proposed architecture uses parallel residue computation and a subtraction-based finite-state machine (FSM) to perform CRT reconstruction efficiently. The design is implemented and evaluated using FPGA and ASIC design methodologies.
+The proposed architecture applies CRT-based computation to RSA cryptographic operations, with the objective of improving computational efficiency through parallel processing.
 
-> **Scope:** This project implements and evaluates a CRT reconstruction kernel relevant to RSA-CRT decryption. It does not implement a complete RSA encryption/decryption processor.
+The design is developed using Verilog HDL and evaluated through FPGA implementation and an ASIC design flow.
 
-## 2. Problem Statement
+The project covers RTL development, functional verification, FPGA implementation, ASIC synthesis and physical design analysis.
 
-Conventional CRT reconstruction architectures may involve computationally expensive modular arithmetic operations, including modular inverses and division.
+## Objectives
 
-The objective of this project is to develop an optimised parallel architecture that reduces computational complexity by using precomputed CRT coefficients, concurrent residue-product evaluation and an FSM-based modular reduction approach.
+- Study the mathematical principles of the Chinese Remainder Theorem and its application in RSA cryptography.
+- Develop an optimized parallel CRT architecture using Verilog HDL.
+- Verify the functionality of the RTL design through simulation.
+- Implement the architecture on an FPGA platform.
+- Perform ASIC synthesis and physical design.
+- Analyse timing, power and area characteristics.
+- Compare FPGA and ASIC implementation results.
 
+## System Architecture
 
-## 3. Mathematical Formulation
+The project follows a parallel CRT-based computational approach for RSA-related operations.
 
-The proposed architecture considers the following pairwise-coprime moduli:
+The implementation includes:
 
-$$
-m_1=3,\quad m_2=5,\quad m_3=7
-$$
+1. **Input Processing:** Accepts the required operands and parameters for CRT-based computation.
+2. **Parallel Computation:** Performs the required modular operations through parallel processing paths.
+3. **CRT Reconstruction:** Combines the intermediate results using the CRT reconstruction process.
+4. **Output Generation:** Produces the final computational result.
 
-The total dynamic range is:
+The architecture is evaluated through RTL simulation, FPGA implementation and ASIC implementation workflows.
 
-$$
-M=m_1 \times m_2 \times m_3=105
-$$
+## Design and Implementation Flow
 
-The CRT reconstruction equation is:
+### 1. FPGA Implementation
 
-$$
-x=(70a_1+21a_2+15a_3)\bmod 105
-$$
+The FPGA workflow includes:
 
-Where:
+- Verilog RTL development.
+- RTL architecture and design verification.
+- Functional simulation.
+- RTL synthesis.
+- FPGA implementation.
+- Timing and resource utilization analysis.
+- Hardware validation.
 
-- $a_1,a_2,a_3$ are the input residues.
-- 70, 21 and 15 are the precomputed CRT coefficients.
-- $x$ is the reconstructed integer in the range 0 to 104.
+**Target FPGA:** Xilinx Artix-7 (XC7A35T)
 
+**Tool:** Xilinx Vivado
 
-The architecture evaluates the three residue products concurrently and performs modular reduction using a subtraction-based FSM.
+### 2. ASIC Design Flow
 
-## 4. Proposed Architecture
+The ASIC workflow includes:
 
-### Key Design Features
+- RTL simulation and functional verification.
+- Logic synthesis using Cadence Genus.
+- Floorplanning and placement.
+- Clock Tree Synthesis (CTS).
+- Routing and physical design.
+- Timing and power analysis.
+- Physical verification and design checks.
 
-- Parallel evaluation of three residue products.
-- Precomputed CRT reconstruction coefficients.
-- FSM-based subtraction modular reduction.
-- No run-time modular inverse calculation.
-- No run-time hardware divider.
-- Synchronous RTL implementation.
+**Tools:** Cadence SimVision, Genus and Innovus.
 
-### RTL Simulation
+## Tools and Technologies
 
-![RTL Simulation Waveform](figures/rtl_simulation_waveform.png)
+| Category | Tools / Technologies |
+|---|---|
+| HDL | Verilog HDL |
+| FPGA Design | Xilinx Vivado |
+| FPGA Platform | Artix-7 XC7A35T |
+| RTL Simulation | Cadence SimVision |
+| ASIC Synthesis | Cadence Genus |
+| Physical Design | Cadence Innovus |
+| Application | RSA Cryptography |
+| Mathematical Technique | Chinese Remainder Theorem |
 
-*Example: Input residues (2, 3, 4) reconstruct to x = 53.*
+## Results and Performance Analysis
 
-## 5. FPGA Implementation
+The project evaluates FPGA and ASIC implementations using the following parameters:
 
-**Target Device:** Xilinx Artix-7 XC7A35T  
-**Design Tool:** Xilinx Vivado  
-**Description Language:** Verilog HDL
+- Functional correctness.
+- Hardware resource utilization.
+- Timing performance.
+- Power consumption.
+- Area utilization.
+- Physical design verification.
 
-The RTL architecture was simulated, synthesised and implemented using the Vivado design environment.
+The FPGA and ASIC results are documented separately to provide a clear comparison of their implementation characteristics.
 
-### FPGA Implementation Evidence
+### FPGA and ASIC Performance Comparison
 
-![Vivado RTL Schematic](figures/fpga_rtl_schematic.png)
+![FPGA and ASIC Performance Comparison](figures/fpga_asic_performance.png)
 
-*RTL schematic of the proposed architecture.*
+### FPGA and ASIC Implementation Comparison
 
-![Vivado Device View](figures/fpga_device_view.png)
+![FPGA and ASIC Comparison](figures/fpga_asic_comparison.png)
 
-*FPGA implementation and device view.*
+### Power Analysis
 
-### FPGA Resource Utilisation
+![Power Analysis](figures/power_analysis.png)
 
-| Parameter | Result |
-|---|---:|
-| LUTs | 34 |
-| Flip-Flops | 21 |
-| Slices | 15 |
-| Maximum frequency estimate | ~225 MHz |
-| Mean latency | 4 cycles |
-| Dynamic power estimate | ~3 mW |
+### FPGA RTL Architecture
 
-## 6. ASIC Implementation
+![FPGA RTL Schematic](figures/fpga_rtl_schematic.png)
 
-**Technology:** 90 nm  
-**Synthesis Tool:** Cadence Genus  
-**Physical Design Tool:** Cadence Innovus  
-**Simulation Tool:** Cadence SimVision
+### ASIC Physical Design
 
-The RTL design was taken through the ASIC design flow, including synthesis and physical design.
+![ASIC Placed and Routed Design](figures/asic_placed_routed.png)
 
-### ASIC Design Flow
+### ASIC Clock Tree Evidence
 
-1. RTL design and functional verification.
-2. Logic synthesis using Cadence Genus.
-3. Technology mapping and netlist generation.
-4. Floorplanning and power planning.
-5. Placement and clock tree synthesis.
-6. Routing and physical implementation.
-7. Timing, area and power analysis.
+![ASIC Clock Tree](figures/innovus_dock_tree.png)
 
-### Physical Design Evidence
+*Note: Refer to the detailed result screenshots and final project report for the underlying measurements and implementation evidence.*
 
-![Innovus Placed and Routed Design](figures/asic_placed_routed.png)
-
-*ASIC physical design implementation.*
-
-![Innovus Clock Tree](figures/asic_clock_tree.png)
-
-*Clock tree synthesis result.*
-
-### ASIC Performance Results
-
-| Parameter | Result |
-|---|---:|
-| Technology node | 90 nm |
-| Synthesised cell count | 243 |
-| Synthesis area | 1760.55 µm² |
-| Register-to-register frequency estimate | ~519 MHz |
-| Mean latency | 4 cycles |
-| Estimated dynamic power | ~0.62–0.78 mW |
-
-## 7. FPGA vs ASIC Comparison
-
-| Metric | FPGA | ASIC |
-|---|---:|---:|
-| Implementation platform | Artix-7 XC7A35T | 90 nm |
-| Logic resources | 34 LUTs, 21 FFs | 243 cells |
-| Reported area | 15 slices | 1760.55 µm² synthesis area |
-| Frequency estimate | ~225 MHz | ~519 MHz |
-| Mean latency | 4 cycles | 4 cycles |
-| Estimated dynamic power | ~3 mW | ~0.62–0.78 mW |
-| Estimated energy/conversion | ~120 pJ | ~4.9–6.3 pJ |
-
-![FPGA and ASIC Comparison](figures/fpga_asic_performance.png)
-
-*Performance comparison between FPGA and ASIC implementations.*
-
-![Power Breakdown](figures/power_analysis.png)
-
-*ASIC power distribution.*
-
-### Result Interpretation
-
-Under the evaluation assumptions used in the project reports, the ASIC implementation demonstrates an approximately 2.3× higher frequency estimate than the FPGA implementation.
-
-The estimated ASIC energy per conversion is approximately 19–24× lower than the FPGA estimate.
-
-These comparisons should be interpreted with care because FPGA and ASIC implementations use different technologies, estimation methods and activity assumptions. The FPGA power estimate is vectorless and has limited confidence.
-
-The reported ASIC synthesis area is distinguished from post-placement physical area. Detailed implementation constraints and measurement assumptions are provided in the final project report.
-
-## 8. Functional Verification
-
-The architecture was verified through exhaustive functional simulation.
-
-### Verification Summary
-
-- All 105 valid residue combinations were covered.
-- Functional outputs were checked against the expected CRT reconstruction.
-- Reported latency ranges from 3 to 5 clock cycles.
-- Mean reconstruction latency is 4 clock cycles.
-- The design is not pipelined.
-- A new operand set is accepted after the previous transaction completes and the valid output is issued.
-
-## 9. Repository Structure
+## Repository Structure
 
 ```text
 Optimized-Parallel-CRT-Architecture/
@@ -195,75 +135,69 @@ Optimized-Parallel-CRT-Architecture/
 ├── 03_ASIC_Physical_Design/
 │
 ├── 04_Results_and_Screenshots/
+│   ├── 01_FPGA/
+│   │   ├── 01_Simulation/
+│   │   ├── 02_Synthesis/
+│   │   ├── 03_Implementation/
+│   │   ├── 04_Hardware_Validation/
+│   │   └── 05_RTL_Architecture/
+│   │
+│   └── 02_ASIC/
+│       ├── 01_Simulation/
+│       ├── 02_Synthesis/
+│       └── 03_Physical_Design/
+│           ├── Floorplan_and_Layout/
+│           └── Timing_Power_and_Verification/
 │
 ├── 05_Documentation/
+│   ├── Final Project Report
+│   └── README.md
 │
 ├── figures/
+│   └── Selected Project Figures
 │
-├── README.md
-├── LICENSE
-└── .gitignore
+├── .gitignore
+└── README.md
 ```
 
-### Directory Description
+## Project Documentation
 
-| Directory | Description |
-|---|---|
-| 01_FPGA_Implementation | FPGA RTL, constraints, Vivado project and reports |
-| 02_ASIC_Synthesis | Genus synthesis inputs, scripts, netlist and reports |
-| 03_ASIC_Physical_Design | Innovus physical design files and reports |
-| 04_Results_and_Screenshots | FPGA and ASIC implementation evidence |
-| 05_Documentation | Final project report and supporting documentation |
-| figures | Images used in the repository documentation |
+The `05_Documentation` folder contains the final project report and supporting academic documentation.
 
-## 10. Tools and Technologies
+The report covers:
 
-| Category | Tools |
-|---|---|
-| Hardware Description Language | Verilog HDL |
-| FPGA Design | Xilinx Vivado |
-| ASIC Synthesis | Cadence Genus |
-| ASIC Physical Design | Cadence Innovus |
-| Functional Simulation | Cadence SimVision |
-| Target FPGA | Xilinx Artix-7 XC7A35T |
-| ASIC Technology | 90 nm |
+- CRT mathematical formulation.
+- Proposed parallel architecture.
+- Verilog RTL design.
+- Functional verification.
+- FPGA implementation.
+- ASIC synthesis and physical design.
+- Performance analysis.
+- Results, limitations and future scope.
 
-## 11. Limitations and Future Scope
+## Future Scope
 
-The current implementation demonstrates a CRT reconstruction kernel for a fixed three-modulus system.
+- Further optimization of parallel CRT computation.
+- Exploration of improved area, power and timing trade-offs.
+- Evaluation using additional FPGA and ASIC technologies.
+- Further optimization of RSA cryptographic processing.
 
-Potential future improvements include:
+## Project Team
 
-- Input registering and pipelining to improve timing.
-- Extension to wider operands and additional moduli.
-- Integration with a complete RSA-CRT cryptographic architecture.
-- Post-route, activity-based power analysis.
-- Comparison against a non-parallel CRT baseline.
-- Further optimisation of area, timing and power.
+**Institution:** Dayananda Sagar Academy of Technology and Management (DSATM), Bengaluru.
 
-## 12. Project Team
+### Team Members
 
-**Department:** Electronics and Communication Engineering  
-**Institution:** Dayananda Sagar Academy of Technology and Management (DSATM), Bengaluru
+1. Brunda T S
+2. Dhruthi S
+3. Likhith Gowda H R
 
-| Team Member | USN |
-|---|---|
-| Brunda T S | 1DT23EC015 |
-| Dhruthi S | 1DT23EC022 |
-| Likhith Gowda H R | 1DT23EC050 |
+### Project Guide
 
-**Project Guide:** Dr. Vasudeva G.
+**Dr. Vasudeva G.**
 
-## 13. Documentation
+## Acknowledgements
 
-For detailed design methodology, implementation reports, simulation results and project documentation, refer to:
-
-[`05_Documentation/`](05_Documentation/)
-
-## 14. Acknowledgement
-
-We sincerely thank our project guide, faculty members and the Department of Electronics and Communication Engineering at DSATM for their guidance and support throughout this project.
+We express our sincere gratitude to our project guide, Dr. Vasudeva G., for his valuable guidance, encouragement and support throughout this project.
 
 ---
-
-**Project Domain:** VLSI Design | FPGA | ASIC | Cryptographic Hardware | RTL Design
