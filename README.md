@@ -28,7 +28,9 @@ The implemented design provides a CRT reconstruction kernel relevant to RSA-CRT 
 
 ### Optimized Parallel CRT Architecture
 
-![Optimized Parallel CRT Architecture](figures/optimized_parallel_crt_architecture.png)
+<p align="center">
+  <img src="figures/optimized_parallel_crt_architecture.png" alt="Optimized Parallel CRT Architecture">
+</p>
 
 The implemented CRT reconstruction uses the moduli 3, 5 and 7, with a combined modulus of 105.
 
@@ -102,23 +104,29 @@ The implementation results and supporting reports are organised separately for F
 
 ### FPGA and ASIC Performance Comparison
 
-![FPGA and ASIC Performance Comparison](figures/fpga_asic_performance.png)
+<p align="center">
+  <img src="figures/fpga_asic_performance.png" alt="FPGA and ASIC Performance Comparison">
+</p>
 
 ### Power Analysis
 
-![Power Analysis](figures/power_analysis.png)
+<p align="center">   <img src="figures/fpga_asic_performance.png" alt="FPGA and ASIC Performance Comparison"> </p>
 
 ### FPGA RTL Architecture
 
-![FPGA RTL Schematic](figures/fpga_rtl_schematic.png)
+<p align="center">   <img src="figures/fpga_asic_performance.png" alt="FPGA and ASIC Performance Comparison"> </p>
 
 ### ASIC Physical Design
 
-![ASIC Placed and Routed Design](figures/asic_placed_routed.png)
+<p align="center">
+  <img src="figures/asic_placed_routed.png" alt="ASIC Placed and Routed Design">
+</p>
 
 ### ASIC Clock Tree
 
-![ASIC Clock Tree](figures/asic_clock_tree.png)
+<p align="center">
+  <img src="figures/asic_clock_tree.png" alt="ASIC Clock Tree">
+</p>
 
 *Note: Refer to the detailed implementation reports and project documentation for the underlying measurements and analysis.*
 
@@ -161,7 +169,7 @@ Optimized-Parallel-CRT-Architecture/
 
 The final-year project report provides detailed information about the mathematical formulation, proposed architecture, RTL design, functional verification, FPGA implementation, ASIC synthesis, physical design and performance analysis.
 
-📄 **[View Final Year Project Report](05_Documentation/Optimized Parallel CRT Architecture for Cryptographic Applications Using FPGA and ASIC Methodology.pdf)**
+📄 **[Download Final Year Project Report](05_Documentation/Optimized Parallel CRT Architecture for Cryptographic Applications Using FPGA and ASIC Methodology.pdf)**
 
 The report covers:
 
