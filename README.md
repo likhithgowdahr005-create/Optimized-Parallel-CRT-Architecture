@@ -24,30 +24,33 @@ Conventional CRT reconstruction architectures may involve computationally expens
 
 The objective of this project is to develop an optimised parallel architecture that reduces computational complexity by using precomputed CRT coefficients, concurrent residue-product evaluation and an FSM-based modular reduction approach.
 
+
 ## 3. Mathematical Formulation
 
-The proposed architecture considers the pairwise-coprime moduli:
+The proposed architecture considers the following pairwise-coprime moduli:
 
-\[
+$$
 m_1=3,\quad m_2=5,\quad m_3=7
-\]
+$$
 
 The total dynamic range is:
 
-\[
-M=m_1m_2m_3=105
-\]
+$$
+M=m_1 \times m_2 \times m_3=105
+$$
 
 The CRT reconstruction equation is:
 
-\[
-x=(70a_1+21a_2+15a_3)\bmod105
-\]
+$$
+x=(70a_1+21a_2+15a_3)\bmod 105
+$$
 
 Where:
-- \(a_1,a_2,a_3\) are the input residues.
-- 70, 21 and 15 are precomputed CRT coefficients.
-- \(x\) is the reconstructed integer in the range 0 to 104.
+
+- $a_1,a_2,a_3$ are the input residues.
+- 70, 21 and 15 are the precomputed CRT coefficients.
+- $x$ is the reconstructed integer in the range 0 to 104.
+
 
 The architecture evaluates the three residue products concurrently and performs modular reduction using a subtraction-based FSM.
 
@@ -118,11 +121,11 @@ The RTL design was taken through the ASIC design flow, including synthesis and p
 
 ### Physical Design Evidence
 
-![Innovus Placed and Routed Design](figures/innovus_placed_routed.png)
+![Innovus Placed and Routed Design](figures/asic_placed_routed.png)
 
 *ASIC physical design implementation.*
 
-![Innovus Clock Tree](figures/innovus_clock_tree.png)
+![Innovus Clock Tree](figures/asic_clock_tree.png)
 
 *Clock tree synthesis result.*
 
