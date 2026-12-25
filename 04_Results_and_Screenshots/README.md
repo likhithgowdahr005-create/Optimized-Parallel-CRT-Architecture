@@ -20,9 +20,9 @@ Place ASIC-only evidence under `02_ASIC/`, grouped by stage:
 
 ## Selected comparison figures
 
-![FPGA and ASIC comparison](../figures/fpga_asic_comparison.png)
+![FPGA and ASIC comparison](../figures/fpga_asic_performance.png)
 
-![Power breakdown](../figures/power_breakdown.png)
+![Power breakdown](../figures/power_analysis.png)
 
 ## Evidence handling
 
